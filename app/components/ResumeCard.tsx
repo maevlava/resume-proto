@@ -1,27 +1,40 @@
-import {Link} from "react-router";
+import { Link } from "react-router";
 import ScoreCircle from "~/components/ScoreCircle";
-import {STATIC_BASE_URL} from "../../constants";
+import { STATIC_BASE_URL } from "../../constants";
 
-export const ResumeCard = ({resume: {id, jobTitle, companyName, feedback, imagePath}}: { resume: Resume }) => {
+export const ResumeCard = ({ resume: { id, jobTitle, companyName, feedback, imagePath } }: { resume: Resume }) => {
     return (
-        <Link to={`/resume/${id}`} className={"resume-card animate-in fade-in duration-1000"}>
-            <div className={"resume-card-header py-16"}>
-                <div className={"flex flex-col gap-2"}>
-                    {companyName && <h2 className={"!text-black font-bold break-words"}>{companyName}</h2>}
-                    {jobTitle && <h3 className={"!text-gray-500 text-lg break-words"}>{jobTitle}</h3>}
-                    {!companyName && !jobTitle && <h3 className={"!text-black font-bold"}>Resume</h3>}
+        <Link
+            to={`/resume/${id}`}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#1A1A1A] transition-all duration-300 hover:-translate-y-1 hover:border-[#CE7D63]/50 hover:shadow-[0_16px_40px_-12px_rgba(206,125,99,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CE7D63] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F0F0F]"
+        >
+            <div className="flex items-start justify-between gap-4 p-5">
+                <div className="flex min-w-0 flex-col gap-1">
+                    {companyName && (
+                        <h2 className="truncate text-xl font-semibold text-[#F3DFD8]">{companyName}</h2>
+                    )}
+                    {jobTitle && (
+                        <h3 className="truncate text-sm font-medium text-[#CE7D63]">{jobTitle}</h3>
+                    )}
+                    {!companyName && !jobTitle && (
+                        <h3 className="text-sm font-semibold text-[#F3DFD8]">Resume</h3>
+                    )}
                 </div>
-                <div className={"flex-shrink-0"}>
-                    <ScoreCircle score={feedback!!.overallScore}/>
+                <div className="flex-shrink-0">
+                    <ScoreCircle score={feedback!.overallScore} />
                 </div>
             </div>
-            <div className={"gradient-border animate-in fade-in duration-1000"}>
-                <div className={"w-full h-full"}>
-                    <img src={STATIC_BASE_URL + '/' + imagePath!!}
-                         alt={"resume"}
-                         className={"w-full h-[350px] max-sm:h-[250px] object-cover object-top"}/>
-                </div>
+
+            <div className="relative mx-5 mb-5 overflow-hidden rounded-xl border border-[#2A2A2A]">
+                <img
+                    src={STATIC_BASE_URL + '/' + imagePath!}
+                    alt={jobTitle ? `Resume preview for ${jobTitle}` : "Resume preview"}
+                    className="h-[350px] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04] max-sm:h-[250px]"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0F0F0F]/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </div>
         </Link>
     );
 };
+
+

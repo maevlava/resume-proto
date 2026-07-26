@@ -1,4 +1,5 @@
 import {cn} from "~/utils";
+import {TriangleAlert} from "lucide-react";
 import {
     Accordion,
     AccordionContent,
@@ -48,7 +49,7 @@ const CategoryHeader = ({
 }) => {
     return (
         <div className="flex flex-row gap-4 items-center py-2">
-            <p className="text-2xl font-semibold">{title}</p>
+            <p className="text-xl font-semibold text-orange-950 ">{title}</p>
             <ScoreBadge score={categoryScore} />
         </div>
     );
@@ -61,41 +62,27 @@ const CategoryContent = ({
 }) => {
     return (
         <div className="flex flex-col gap-4 items-center w-full">
-            <div className="bg-gray-50 w-full rounded-lg px-5 py-4 grid grid-cols-2 gap-4">
-                {tips.map((tip, index) => (
-                    <div className="flex flex-row gap-2 items-center" key={index}>
-                        <img
-                            src={
-                                tip.type === "good" ? "/icons/check.svg" : "/icons/warning.svg"
-                            }
-                            alt="score"
-                            className="size-5"
-                        />
-                        <p className="text-xl text-gray-500 ">{tip.tip}</p>
-                    </div>
-                ))}
-            </div>
             <div className="flex flex-col gap-4 w-full">
                 {tips.map((tip, index) => (
                     <div
                         key={index + tip.tip}
                         className={cn(
-                            "flex flex-col gap-2 rounded-2xl p-4",
+                            "flex flex-col gap-2 rounded-2xl p-4 ",
                             tip.type === "good"
-                                ? "bg-green-50 border border-green-200 text-green-700"
-                                : "bg-yellow-50 border border-yellow-200 text-yellow-700"
+                                ? "bg-[#C1E09B] text-badge-green-text"
+                                : "bg-[#E6D8AD] text-badge-yellow-text"
                         )}
                     >
                         <div className="flex flex-row gap-2 items-center">
-                            <img
-                                src={
-                                    tip.type === "good"
-                                        ? "/icons/check.svg"
-                                        : "/icons/warning.svg"
-                                }
-                                alt="score"
-                                className="size-5"
-                            />
+                            {tip.type === "good" ? (
+                                <img
+                                    src={"/icons/check.svg"}
+                                    alt="score"
+                                    className="size-5"
+                                />
+                            ) : (
+                                <TriangleAlert className={"text-badge-yellow-text"} strokeWidth={1.5}/>
+                            )}
                             <p className="text-xl font-semibold">{tip.tip}</p>
                         </div>
                         <p>{tip.explanation}</p>
@@ -110,7 +97,7 @@ const Details = ({ feedback }: { feedback: Feedback }) => {
     return (
         <div className="flex flex-col gap-4 w-full">
             <Accordion>
-                <AccordionItem id="tone-style">
+                <AccordionItem id="tone-style" className={"bg-dark-100 rounded-xl"}>
                     <AccordionHeader itemId="tone-style">
                         <CategoryHeader
                             title="Tone & Style"
@@ -121,7 +108,7 @@ const Details = ({ feedback }: { feedback: Feedback }) => {
                         <CategoryContent tips={feedback.toneAndStyle.tips} />
                     </AccordionContent>
                 </AccordionItem>
-                <AccordionItem id="content">
+                <AccordionItem id="content" className={"bg-dark-100 rounded-xl"}>
                     <AccordionHeader itemId="content">
                         <CategoryHeader
                             title="Content"
@@ -132,7 +119,7 @@ const Details = ({ feedback }: { feedback: Feedback }) => {
                         <CategoryContent tips={feedback.content.tips} />
                     </AccordionContent>
                 </AccordionItem>
-                <AccordionItem id="structure">
+                <AccordionItem id="structure" className={"bg-dark-100 rounded-xl"}>
                     <AccordionHeader itemId="structure">
                         <CategoryHeader
                             title="Structure"
@@ -143,7 +130,7 @@ const Details = ({ feedback }: { feedback: Feedback }) => {
                         <CategoryContent tips={feedback.structure.tips} />
                     </AccordionContent>
                 </AccordionItem>
-                <AccordionItem id="skills">
+                <AccordionItem id="skills" className={"bg-dark-100 rounded-xl"}>
                     <AccordionHeader itemId="skills">
                         <CategoryHeader
                             title="Skills"

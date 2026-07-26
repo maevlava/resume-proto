@@ -1,48 +1,53 @@
 @import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@200..700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @theme {
   --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif,
   "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-roboto: "Roboto Mono", sans-serif;
+  --color-dark-100: #1a1a1a;
+  --color-orange-950: #F9F7EC;
+  --color-orange-980: #E7BEB1;
   --color-dark-200: #475467;
   --color-light-blue-100: #c1d3f81a;
   --color-light-blue-200: #a7bff14d;
 
-  --color-badge-green: #d5faf1;
-  --color-badge-red: #f9e3e2;
-  --color-badge-yellow: #fceed8;
+  --color-badge-green: #9ECF63;
+  --color-badge-red: #CF636D;
+  --color-badge-yellow: #CEB15B;
 
-  --color-badge-green-text: #254d4a;
-  --color-badge-red-text: #752522;
-  --color-badge-yellow-text: #73321b;
+  --color-badge-green-text: #3A541A;
+  --color-badge-red-text: #431519;
+  --color-badge-yellow-text: #514318;
 }
 
 html,
 body {
-  @apply bg-white;
+  @apply bg-[#0F0F0F];
 }
 
 main {
   @apply min-h-screen pt-10;
 }
 h1 {
-  @apply max-sm:text-[3rem] text-6xl  text-gradient leading-tight xl:tracking-[-2px] font-semibold;
+  @apply max-sm:text-[3rem] leading-tight xl:tracking-[-2px] font-roboto font-semibold text-[#F9EFEC];
 }
 
 h2 {
-  @apply max-sm:text-xl text-3xl text-dark-200;
+  @apply max-sm:text-xl  text-[#CE7D63] font-roboto;
+}
+h3 {
+  @apply font-roboto
 }
 
-label {
-  @apply text-dark-200;
-}
 input {
-  @apply w-full p-4 inset-shadow rounded-2xl focus:outline-none bg-white;
+  @apply w-full p-4 inset-shadow rounded-[10px] focus:outline-none bg-[#F9EFEC];
 }
 
 textarea {
-  @apply w-full p-4 inset-shadow rounded-2xl focus:outline-none bg-white;
+  @apply w-full p-4 inset-shadow rounded-[10px] focus:outline-none bg-[#F9EFEC];
 }
 
 form {
@@ -57,15 +62,21 @@ form {
     @apply bg-gradient-to-b from-light-blue-100 to-light-blue-200 p-4 rounded-2xl;
   }
   .primary-button {
-    @apply primary-gradient text-white rounded-full px-4 py-2 cursor-pointer w-full;
+    @apply bg-[#CE7D63] text-white p-4 rounded-2xl cursor-pointer font-roboto;
+  }
+  .back-primary-button {
+    @apply bg-[#CE7D63] text-white p-2 rounded-lg cursor-pointer font-roboto ;
+  }
+  .secondary-button {
+    @apply bg-[#0F0F0F] text-[#E7BEB1] p-4 rounded-2xl cursor-pointer font-roboto;
   }
   .resume-nav {
-    @apply flex flex-row justify-between items-center p-4 border-b border-gray-200;
+    @apply flex flex-row justify-between items-center p-4 border-b-4 border-[#1F1F1F];
   }
   .resume-summary {
-    @apply flex flex-row items-center justify-center p-4 gap-4;
+    @apply flex flex-row items-center justify-center p-4 gap-4 bg-dark-100;
     .category {
-      @apply flex flex-row gap-2 items-center bg-gray-50 rounded-2xl p-4 w-full justify-between;
+      @apply flex flex-row gap-2 items-center bg-[#1F1F1F] rounded-2xl p-4 w-full justify-between;
     }
   }
   .back-button {
@@ -75,29 +86,45 @@ form {
     @apply primary-gradient rounded-full py-4 px-8 cursor-pointer w-[600px] max-md:w-full text-3xl font-semibold text-white;
   }
   .main-section {
-    @apply flex flex-col items-center gap-8 pt-12 max-sm:mx-2 mx-15 pb-5;
+    @apply flex flex-col gap-8 max-sm:mx-2 pb-5 w-[95%] mx-auto;
   }
   .page-heading {
     @apply flex flex-col items-center gap-8 max-w-4xl text-center max-sm:gap-4;
   }
-  .resumes-section {
-    @apply flex flex-wrap max-md:flex-col max-md:gap-4 gap-6 items-start max-md:items-center w-full max-w-[1850px] justify-evenly;
+  .page-card-heading {
+    @apply bg-[#1A1A1A] rounded-2xl p-15 mt-5;
+  }
+  .page-image-heading {
+    @apply bg-[#1A1A1A] rounded-2xl pb-15 mt-5;
+  }
+  .page-upload-heading {
+    @apply bg-[#1A1A1A] rounded-2xl p-30 mt-5;
+  }
+  .home-card-title {
+    @apply bg-[#1A1A1A] rounded-2xl p-8;
+  }
+
+  .resume-card-title {
+    @apply bg-[#1A1A1A] rounded-2xl p-5;
   }
 
   .resume-card {
-    @apply flex flex-col gap-8 h-[560px] w-[350px] lg:w-[430px] xl:w-[490px] bg-white rounded-2xl p-4;
+    @apply flex flex-col w-full rounded-2xl p-4 pt-0 mt-5;
   }
 
   .resume-card-header {
-    @apply flex flex-row gap-2 justify-between min-h-[110px] max-sm:flex-col items-center max-md:justify-center max-md:items-center;
+    @apply flex flex-row gap-2 justify-between min-h-[110px] max-sm:flex-col items-center max-md:justify-center max-md:items-center mx-3 mt-2;
   }
 
   .feedback-section {
-    @apply flex flex-col gap-8 w-1/2 px-8 max-lg:w-full py-6;
+    @apply flex flex-col gap-6 w-1/2 px-8 max-lg:w-full py-6;
+  }
+  .resumes-section {
+    @apply grid lg:grid-cols-3 2xl:grid-cols-4 gap-6;
   }
 
   .navbar {
-    @apply flex flex-row justify-between items-center bg-white rounded-full p-4 w-full px-10 max-w-[1200px] mx-auto;
+    @apply flex flex-row justify-between items-center bg-[#1A1A1A] rounded-2xl p-4 w-[95%] px-10 mx-auto;
   }
 
   .score-badge {
@@ -108,7 +135,7 @@ form {
     @apply flex flex-col gap-2 w-full items-start;
   }
 
-  .uplader-drag-area {
+  .uploader-drag-area {
     @apply relative p-8 text-center transition-all duration-700 cursor-pointer bg-white rounded-2xl min-h-[208px];
   }
   .uploader-selected-file {
@@ -121,7 +148,7 @@ form {
 }
 
 @utility text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#AB8C95] via-[#000000] to-[#8E97C5];
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#F7666F] via-[#000000] to-[#406AFF];
 }
 
 @utility gradient-hover {
@@ -129,7 +156,7 @@ form {
 }
 
 @utility primary-gradient {
-  background: linear-gradient(to bottom, #8e98ff, #606beb);
+  background: linear-gradient(to bottom, #6675F7, #57007B);
   box-shadow: 0px 74px 21px 0px #6678ef00;
 }
 

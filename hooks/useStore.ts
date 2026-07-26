@@ -1,5 +1,5 @@
-import {API_BASE_URL} from "../constants";
-import {useMemo} from "react";
+import { API_BASE_URL } from "../constants";
+import { useMemo } from "react";
 
 export function useStore() {
     const store = useMemo(() => {
@@ -9,13 +9,15 @@ export function useStore() {
         }
     }, [])
 
-    return {store}
+    return { store }
 }
-async function getResumeByID(uuid : string) {
+async function getResumeByID(uuid: string) {
+    console.log("Static base URL: ", API_BASE_URL)
     const response = await fetch(`${API_BASE_URL}/resume/${uuid}`, {
         method: "GET",
         credentials: "include",
     })
+    console.log("Resume By ID  Response: ", response)
     if (!response.ok) throw new Error("Failed to fetch resume")
     return response.json()
 }

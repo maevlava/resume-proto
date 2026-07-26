@@ -24,8 +24,8 @@ const ScoreGauge = ({ score = 75 }: { score: number }) => {
                             x2="100%"
                             y2="0%"
                         >
-                            <stop offset="0%" stopColor="#a78bfa" />
-                            <stop offset="100%" stopColor="#fca5a5" />
+                            <stop offset="0%" stopColor="#fa7185" />
+                            <stop offset="100%" stopColor="#D4C677" />
                         </linearGradient>
                     </defs>
 
@@ -51,7 +51,7 @@ const ScoreGauge = ({ score = 75 }: { score: number }) => {
                     />
                 </svg>
 
-                <div className="absolute inset-0 flex flex-col items-center justify-center pt-2">
+                <div className="absolute inset-0 flex flex-col items-center justify-center pt-5 text-[#F2EED8]">
                     <div className="text-xl font-semibold pt-4">{score}/100</div>
                 </div>
             </div>

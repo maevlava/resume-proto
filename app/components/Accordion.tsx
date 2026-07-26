@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import React, { createContext, useContext, useState } from "react";
 import { cn } from "~/utils";
+import {CircleToggle} from "~/components/CircleToggle";
 
 interface AccordionContextType {
     activeItems: string[];
@@ -72,7 +73,7 @@ export const AccordionItem: React.FC<AccordionItemProps> = ({
                                                                 className = "",
                                                             }) => {
     return (
-        <div className={`overflow-hidden border-b border-gray-200 ${className}`}>
+        <div className={`overflow-hidden  ${className}`}>
             {children}
         </div>
     );
@@ -96,24 +97,7 @@ export const AccordionHeader: React.FC<AccordionHeaderProps> = ({
     const { toggleItem, isItemActive } = useAccordion();
     const isActive = isItemActive(itemId);
 
-    const defaultIcon = (
-        <svg
-            className={cn("w-5 h-5 transition-transform duration-200", {
-                "rotate-180": isActive,
-            })}
-            fill="none"
-            stroke="#98A2B3"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-        >
-            <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
-            />
-        </svg>
-    );
+    const defaultIcon = <CircleToggle active={isActive} />;
 
     const handleClick = () => {
         toggleItem(itemId);
@@ -126,6 +110,7 @@ export const AccordionHeader: React.FC<AccordionHeaderProps> = ({
         w-full px-4 py-3 text-left
         focus:outline-none
         transition-colors duration-200 flex items-center justify-between cursor-pointer
+        bg-dark-100 rounded-lg
         ${className}
       `}
         >

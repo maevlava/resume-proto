@@ -1,4 +1,5 @@
 import {cn} from "~/utils";
+import {TriangleAlert} from "lucide-react";
 
 const ATS = ({
                  score,
@@ -12,10 +13,10 @@ const ATS = ({
             className={cn(
                 "rounded-2xl shadow-md w-full bg-gradient-to-b to-light-white p-8 flex flex-col gap-4",
                 score > 69
-                    ? "from-green-100"
+                    ? "bg-badge-green"
                     : score > 49
-                        ? "from-yellow-100"
-                        : "from-red-100"
+                        ? "bg-badge-yellow"
+                        : "bg-badge-red"
             )}
         >
             <div className="flex flex-row gap-4 items-center">
@@ -36,25 +37,25 @@ const ATS = ({
                 <p className="font-medium text-xl">
                     How well does your resume pass through Applicant Tracking Systems?
                 </p>
-                <p className="text-lg text-gray-500">
+                <p className="text-lg text-gray-900">
                     Your resume was scanned like an employer would. Here's how it
                     performed:
                 </p>
                 {suggestions.map((suggestion, index) => (
                     <div className="flex flex-row gap-2 items-center" key={index}>
-                        <img
-                            src={
-                                suggestion.type === "good"
-                                    ? "/icons/check.svg"
-                                    : "/icons/warning.svg"
-                            }
-                            alt="ATS"
-                            className="w-4 h-4"
-                        />
-                        <p className="text-lg text-gray-500">{suggestion.tip}</p>
+                        {suggestion.type === "good" ? (
+                            <img
+                                src={"/icons/check.svg"}
+                                alt="ATS"
+                                className="w-4 h-4"
+                            />
+                        ):(
+                            <TriangleAlert className={"text-badge-yellow-text w-4 h-4"} strokeWidth={1.5}/>
+                        )}
+                        <p className="text-lg text-gray-900">{suggestion.tip}</p>
                     </div>
                 ))}
-                <p className="text-lg text-gray-500">
+                <p className="text-lg text-gray-900">
                     Want a better score? Improve your resume by applying the suggestions
                     listed below.
                 </p>

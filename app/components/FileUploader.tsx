@@ -1,6 +1,7 @@
 import {useDropzone} from "react-dropzone";
 import {useCallback, useState} from "react";
 import {formatSize} from "~/utils";
+import {FileText} from "lucide-react"
 
 interface FileUploaderProps {
     onFileSelect?: (file: File | null) => void
@@ -48,13 +49,13 @@ export const FileUploader = ({onFileSelect}: FileUploaderProps) => {
                         ) : (
                             <div>
                                 <div className={"mx-auto w-16 h-16 flex items-center justify-center"}>
-                                    <img src={"/icons/info.svg"} alt={"upload"} className={"size-20"}/>
+                                    <FileText className={"size-20 text-[#F9EFEC]"} strokeWidth={1}/>
                                 </div>
-                                <p className={"text-lg text-gray-500"}>
-                                    <span className={"font-semibold"}>Click to upload </span>
-                                    or drag and drop your resume here
+                                <p className={"flex justify-center text-lg text-gray-500 gap-2"}>
+                                    <span className="font-semibold">Click to upload</span>
+                                    <span>or drag and drop your resume here</span>
                                 </p>
-                                <p className={"text-lg text-gray-500"}>
+                                <p className={"text-lg text-center text-gray-500"}>
                                     PDF (max 20MB)
                                 </p>
                             </div>

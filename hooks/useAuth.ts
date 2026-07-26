@@ -1,5 +1,5 @@
-import {useEffect, useState} from "react";
-import {API_BASE_URL} from "../constants";
+import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../constants";
 
 interface User {
     ID: string,
@@ -28,6 +28,19 @@ export function useAuth() {
         })()
     }, [])
 
+    async function SignUp(username: string, email: string, password: string) {
+        const res = await fetch("http://localhost:8080/api/v1/auth/register", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ username, email, password })
+        })
+
+        return
+    }
+
     async function SignIn(email: string, password: string) {
         const res = await fetch("http://localhost:8080/api/v1/auth/login", {
             method: "POST",
@@ -35,20 +48,20 @@ export function useAuth() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({email, password})
+            body: JSON.stringify({ email, password })
         })
-        if(!res.ok) {
+        if (!res.ok) {
             const msg = await res.text()
             throw new Error(msg || "Invalid credentials")
         }
         setIsAuthenticated(true)
     }
-    async function SignOut () {
+    async function SignOut() {
         const res = await fetch("http://localhost:8080/api/v1/auth/logout", {
             method: "GET",
             credentials: "include",
         })
-        if(!res.ok) {
+        if (!res.ok) {
             const msg = await res.text()
             console.log(msg)
         }
@@ -59,7 +72,7 @@ export function useAuth() {
             method: "GET",
             credentials: "include"
         })
-        if(!res.ok) {
+        if (!res.ok) {
             throw new Error("Failed to fetch user")
         }
         return res.json()
@@ -69,6 +82,7 @@ export function useAuth() {
         auth: {
             isAuthenticated,
             GetSignedUser,
+            SignUp,
             SignIn,
             SignOut
         },
