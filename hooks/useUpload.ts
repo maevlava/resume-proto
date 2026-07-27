@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../constants"
 
 export function useUpload() {
     async function Upload(companyName: string, jobTitle: string, jobDescription: string, file: File) {
@@ -7,7 +8,7 @@ export function useUpload() {
         form.append("companyName", companyName)
         form.append("file", file)
 
-        const response = await fetch("http://localhost:8080/api/v1/upload", {
+        const response = await fetch(`${API_BASE_URL}/v1/upload`, {
             method: "POST",
             credentials: "include",
             body: form,
@@ -16,7 +17,7 @@ export function useUpload() {
         return response
     }
     async function AIFeedback(resumeID: string) {
-        const response = await fetch(`http://localhost:8080/api/v1/ai/analyze/${resumeID}`, {
+        const response = await fetch(`${API_BASE_URL}/v1/ai/analyze/${resumeID}`, {
             method: "POST",
             credentials: "include",
         })

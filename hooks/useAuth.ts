@@ -11,7 +11,7 @@ export function useAuth() {
     const [isLoading, setIsLoading] = useState(true)
 
     async function validate() {
-        const res = await fetch("http://localhost:8080/api/v1/auth/validate", {
+        const res = await fetch(`${API_BASE_URL}/auth/validate`, {
             method: "GET",
             credentials: "include",
             headers: {
@@ -29,7 +29,7 @@ export function useAuth() {
     }, [])
 
     async function SignUp(username: string, email: string, password: string) {
-        const res = await fetch("http://localhost:8080/api/v1/auth/register", {
+        const res = await fetch(`${API_BASE_URL}/v1/auth/register`, {
             method: "POST",
             credentials: "include",
             headers: {
@@ -42,7 +42,7 @@ export function useAuth() {
     }
 
     async function SignIn(email: string, password: string) {
-        const res = await fetch("http://localhost:8080/api/v1/auth/login", {
+        const res = await fetch(`${API_BASE_URL}/v1/auth/login`, {
             method: "POST",
             credentials: "include",
             headers: {
@@ -57,7 +57,7 @@ export function useAuth() {
         setIsAuthenticated(true)
     }
     async function SignOut() {
-        const res = await fetch("http://localhost:8080/api/v1/auth/logout", {
+        const res = await fetch(`${API_BASE_URL}/v1/auth/logout`, {
             method: "GET",
             credentials: "include",
         })
